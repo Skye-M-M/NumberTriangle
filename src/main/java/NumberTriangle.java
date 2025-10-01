@@ -109,8 +109,8 @@ public class NumberTriangle {
         InputStream inputStream = NumberTriangle.class.getClassLoader().getResourceAsStream(fname);
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
-
-        // TODO define any variables that you want to use to store things
+        NumberTriangle[] prev = null;
+        NumberTriangle[] curr;
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -122,7 +122,25 @@ public class NumberTriangle {
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
-            // TODO process the line
+            String t = line.trim();
+            if (t.length() > 0) {
+                String[] parts = t.split("\\s+");
+                curr = new NumberTriangle[parts.length];
+                for (int i = 0; i < parts.length; i++) {
+                    curr[i] = new NumberTriangle(Integer.parseInt(parts[i]));
+                }
+
+                if (prev == null) {
+                    top = curr[0];
+                } else {
+                    for (int i = 0; i < prev.length; i++) {
+                        prev[i].setLeft(curr[i]);
+                        prev[i].setRight(curr[i + 1]);
+                    }
+                }
+
+                prev = curr;
+            }
 
             //read the next line
             line = br.readLine();
